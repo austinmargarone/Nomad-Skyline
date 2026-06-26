@@ -1,0 +1,25 @@
+interface YouTubeEmbedProps {
+  videoId: string;
+  title?: string;
+}
+
+export default function YouTubeEmbed({ videoId, title = "Video" }: YouTubeEmbedProps) {
+  return (
+    <div style={{ margin: "2.5rem 0" }}>
+      <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", backgroundColor: "#111009" }}>
+        <iframe
+          src={`https://www.youtube.com/embed/${videoId}`}
+          title={title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
+        />
+      </div>
+      {title && (
+        <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "11px", color: "rgba(200,180,154,0.4)", letterSpacing: "0.08em", marginTop: "0.75rem", textAlign: "center" }}>
+          {title}
+        </p>
+      )}
+    </div>
+  );
+}
